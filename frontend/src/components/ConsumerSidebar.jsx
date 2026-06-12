@@ -10,11 +10,10 @@ import {
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
-import { useState } from "react";
 
-function ConsumerSidebar() {
+
+function ConsumerSidebar({ collapsed, setCollapsed }) {
   const navigate = useNavigate();
-  const [collapsed, setCollapsed] = useState(false);
 
   const handleLogout = () => {
     localStorage.clear();
@@ -26,7 +25,6 @@ function ConsumerSidebar() {
     { title: "Categories", icon: <Grid2X2 size={22} />, path: "/consumer" },
     { title: "Cart", icon: <ShoppingCart size={22} />, path: "/cart" },
     { title: "My Orders", icon: <ShoppingBag size={22} />, path: "/my-orders" },
-    { title: "Profile", icon: <User size={22} />, path: "/profile" },
   ];
 
   return (
@@ -63,21 +61,34 @@ function ConsumerSidebar() {
 
         {/* MENU */}
         <div className={`mt-5 space-y-2 ${collapsed ? "px-2" : "px-4"}`}>
-          {menuItems.map((item, index) => (
-            <NavLink
-              key={index}
-              to={item.path}
-              className={({ isActive }) =>
-                `flex items-center py-4 rounded-2xl transition-all duration-300 text-xl font-medium
-                ${collapsed ? "justify-center px-0" : "gap-4 px-5"}
-                ${isActive ? "bg-green-100 text-green-900" : "text-gray-200 hover:bg-[#0b3b2a]"}`
-              }
-            >
-              {item.icon}
-              {!collapsed && <span>{item.title}</span>}
-            </NavLink>
-          ))}
-        </div>
+
+  {menuItems.map((item) => (
+
+    <NavLink
+      key={item.name}
+      to={item.path}
+
+      className={({ isActive }) =>
+        `flex items-center py-4 rounded-2xl transition-all duration-300 text-xl font-medium
+        ${collapsed ? "justify-center px-0" : "gap-4 px-5"}
+
+        ${
+          isActive
+            ? "bg-[#d9f5df] text-[#14532d] shadow-md"
+            : "text-gray-200 hover:bg-[#d9f5df] hover:text-[#14532d]"
+        }`
+      }
+    >
+
+      {item.icon}
+
+      {!collapsed && <span>{item.title}</span>}
+
+    </NavLink>
+
+  ))}
+
+</div>
 
       </div>
 

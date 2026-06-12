@@ -171,27 +171,11 @@ function Sidebar() {
           />
 
           <MenuItem
-            icon={<BarChart3 />}
-            text="Insights"
-            showText={isOpen}
-            active={isActive("/insights")}
-            onClick={() => navigate("/insights")}
-          />
-
-          <MenuItem
             icon={<BarChart2 />}
             text="Regression"
             showText={isOpen}
             active={isActive("/regression")}
             onClick={() => navigate("/regression")}
-          />
-
-          <MenuItem
-            icon={<Clock />}
-            text="Time Series"
-            showText={isOpen}
-            active={isActive("/timeseries")}
-            onClick={() => navigate("/timeseries")}
           />
 
           <MenuItem

@@ -218,7 +218,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://localhost:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -844,3 +844,47 @@ def customer_orders(
             })
 
     return result
+
+@app.delete("/cart/{cart_id}")
+def delete_cart_item(cart_id: int, db: Session = Depends(get_db)):
+    item = db.query(Cart).filter(Cart.id == cart_id).first()
+    if not item:
+        return {"message": "Item not found"}
+    db.delete(item)
+    db.commit()
+    return {"message": "Item removed from cart"}
+
+class FeedbackInput(BaseModel):
+    order_id: int
+    customer_id: int
+    rating: int
+    comment: str
+
+class Feedback(Base):
+    __tablename__ = "feedback"
+    id = Column(Integer, primary_key=True)
+    order_id = Column(Integer)
+    customer_id = Column(Integer)
+    rating = Column(Integer)
+    comment = Column(String)
+
+Base.metadata.create_all(bind=engine)
+
+@app.post("/submit-feedback")
+def submit_feedback(data: FeedbackInput, db: Session = Depends(get_db)):
+    feedback = Feedback(
+        order_id=data.order_id,
+        customer_id=data.customer_id,
+        rating=data.rating,
+        comment=data.comment
+    )
+    db.add(feedback)
+    db.commit()
+    return {"message": "Feedback submitted!"}
+
+@app.get("/feedback/{order_id}")
+def get_feedback(order_id: int, db: Session = Depends(get_db)):
+    fb = db.query(Feedback).filter(Feedback.order_id == order_id).first()
+    if not fb:
+        return {"rating": None, "comment": None}
+    return {"rating": fb.rating, "comment": fb.comment}

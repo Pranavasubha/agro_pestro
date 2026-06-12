@@ -249,6 +249,7 @@ export default function Login() {
               <div className="input-wrap">
                 <input
                   type="text"
+                  autocomplete="off"
                   placeholder="Enter phone number"
                   value={phone}
                   onChange={(e) =>
@@ -267,6 +268,7 @@ export default function Login() {
               <div className="input-wrap">
                 <input
                   type="password"
+                  autoComplete="off"
                   placeholder="Enter password"
                   value={password}
                   onChange={(e) =>

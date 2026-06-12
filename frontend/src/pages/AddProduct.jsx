@@ -95,23 +95,17 @@ function AddProduct() {
           </div>
 
           {/* CATEGORY */}
-          <div>
-
-            <label className="block mb-2 font-semibold">
-              Category
-            </label>
-
-            <input
-              type="text"
-              placeholder="Vegetables / Fruits / Rice"
-              value={category}
-              onChange={(e) =>
-                setCategory(e.target.value)
-              }
-              className="w-full border border-gray-300 rounded-2xl p-4 outline-none"
-            />
-
-          </div>
+          <select
+  value={category}
+  onChange={(e) => setCategory(e.target.value)}
+  className="w-full border border-gray-300 rounded-2xl p-4 outline-none"
+>
+  <option value="">Select category</option>
+  <option value="Vegetables">Vegetables</option>
+  <option value="Fruits">Fruits</option>
+  <option value="Rice & Grains">Rice & Grains</option>
+  <option value="Organic Greens">Organic Greens</option>
+</select>
 
           {/* PRICE */}
           <div>
@@ -152,23 +146,25 @@ function AddProduct() {
           </div>
 
           {/* IMAGE */}
-          <div>
-
-            <label className="block mb-2 font-semibold">
-              Image URL
-            </label>
-
-            <input
-              type="text"
-              placeholder="Paste image URL"
-              value={image}
-              onChange={(e) =>
-                setImage(e.target.value)
-              }
-              className="w-full border border-gray-300 rounded-2xl p-4 outline-none"
-            />
-
-          </div>
+          {/* IMAGE UPLOAD */}
+<div>
+  <label className="block mb-2 font-semibold">Product Image</label>
+  <input
+    type="file"
+    accept="image/*"
+    onChange={(e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onloadend = () => setImage(reader.result);
+      reader.readAsDataURL(file);
+    }}
+    className="w-full border border-gray-300 rounded-2xl p-4 outline-none"
+  />
+  {image && (
+    <img src={image} alt="Preview" className="mt-3 h-40 rounded-2xl object-cover" />
+  )}
+</div>
 
           {/* DESCRIPTION */}
           <div>

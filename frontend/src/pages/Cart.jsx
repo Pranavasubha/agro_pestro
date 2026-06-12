@@ -1,11 +1,28 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import ConsumerSidebar from "../components/ConsumerSidebar";
 
 function Cart() {
+
+  const [collapsed, setCollapsed] = useState(false);
 
   const navigate = useNavigate();
 
   const [cart, setCart] = useState([]);
+
+  const handleDelete = async (cart_id) => {
+  try {
+    const res = await fetch(`http://localhost:8000/cart/${cart_id}`, {
+      method: "DELETE",
+    });
+    const data = await res.json();
+    alert(data.message);
+    setCart(cart.filter((item) => item.cart_id !== cart_id));
+  } catch (err) {
+    console.log(err);
+    alert("Failed to remove item");
+  }
+};
 
   const userId =
     localStorage.getItem("userId");
@@ -33,7 +50,14 @@ function Cart() {
 
   return (
 
-    <div className="min-h-screen bg-[#f5f7f2] p-10">
+    <div className="flex min-h-screen bg-[#f4f7f2]">
+    
+    <ConsumerSidebar 
+    collapsed={collapsed}
+    setCollapsed={setCollapsed}
+    />
+
+    <div className={`min-h-screen bg-[#f5f7f2] p-10 transition-all duration-300 ${collapsed ? "ml-[70px]" : "ml-[280px]"} w-full`}>
 
       <h1 className="text-4xl font-bold text-green-900 mb-8">
         My Cart 🛒
@@ -84,6 +108,13 @@ function Cart() {
                   Quantity: {item.quantity}
                 </p>
 
+                <button
+  onClick={() => handleDelete(item.cart_id)}
+  className="text-red-500 hover:text-red-700 font-semibold text-sm border border-red-300 px-4 py-2 rounded-xl transition"
+>
+  Remove
+</button>
+
               </div>
 
             </div>
@@ -109,6 +140,7 @@ function Cart() {
 
       )}
 
+    </div>
     </div>
   );
 }
